@@ -29,3 +29,24 @@ export function pickResults(ranked) {
   }
   return results;
 }
+
+// Labels of the chosen options that gave pathId points, strongest first.
+export function matchReasons(questions, answers, pathId, max = 3) {
+  return questions
+    .map((question) => question.options.find((o) => o.id === answers[question.id]))
+    .filter((option) => option?.points[pathId] > 0)
+    // sort() is stable, so equal points keep question order.
+    .sort((a, b) => b.points[pathId] - a.points[pathId])
+    .slice(0, max)
+    .map((option) => option.label);
+}
+
+// The order of paths is the tie-break order.
+export function recommend(questions, paths, answers) {
+  const ranked = rankPaths(scoreAnswers(questions, answers), paths.map((p) => p.id));
+  return pickResults(ranked).map(({ id, score }) => ({
+    path: paths.find((p) => p.id === id),
+    score,
+    reasons: matchReasons(questions, answers, id),
+  }));
+}
