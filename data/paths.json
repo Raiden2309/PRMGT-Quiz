@@ -95,7 +95,7 @@
     "id": "cybersecurity",
     "name": "Cybersecurity analyst",
     "dayToDay": "You help keep people's accounts, devices and information safe. You look for weak spots, watch for anything suspicious and help fix problems.",
-    "firstStep": "Try the first few levels of OverTheWire Bandit, a free puzzle game. It is fine to look up commands as you go.",
+    "firstStep": "Turn on two-step sign-in for one of your own accounts, then find out how it helps stop someone who has your password.",
     "resources": [
       {
         "name": "TryHackMe (free rooms)",
