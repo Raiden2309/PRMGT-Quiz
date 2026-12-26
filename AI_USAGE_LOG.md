@@ -32,6 +32,7 @@ Add the chat transcript link for each session where one is available.
   - Created this log.
   - Proposed a career list and quiz design; Edwin kept the 7-career list for now (game developer, web and app developer, UI/UX designer, data scientist / AI, cybersecurity analyst, electronics and IoT engineer, robotics engineer), open to change while building.
   - Wrote the design document and the implementation plan for the skeleton.
-- **Produced:** `AI_USAGE_LOG.md`, `docs/superpowers/specs/2026-12-26-techpath-finder-design.md`, `docs/superpowers/plans/2026-12-26-techpath-finder-skeleton.md`
+  - Built the skeleton with Claude Code subagents (scoring, quiz state, data validation, placeholder content with link-checked candidate resources, the page), with each task reviewed by a separate reviewer agent.
+- **Produced:** `AI_USAGE_LOG.md`, `docs/superpowers/specs/2026-12-26-techpath-finder-design.md`, `docs/superpowers/plans/2026-12-26-techpath-finder-skeleton.md`, `README.md`, `CHANGELOG.md`, `package.json`, `.gitignore`, `index.html`, `css/styles.css`, `js/scoring.js`, `js/quizState.js`, `js/validate.js`, `js/track.js`, `js/app.js`, `data/paths.json`, `data/questions.json`, `data/clubs.json`, `scripts/check-launch.js`, `scripts/serve.py`, `tests/scoring.test.js`, `tests/quizState.test.js`, `tests/validate.test.js`, `tests/data.test.js`
 - **Changed by hand:** Nothing yet.
 - **Transcript link:** _(add)_

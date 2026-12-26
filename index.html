@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechPath Finder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="app">
+    <p>Loading the quiz...</p>
+    <noscript><p>Please turn on JavaScript to take the quiz.</p></noscript>
+  </main>
+  <script>
+    function showLoadError() {
+      document.getElementById('app').textContent =
+        "Sorry, the quiz couldn't load. Please refresh the page.";
+    }
+    // Browsers don't run module scripts from a file, so app.js can't report this itself.
+    if (location.protocol === 'file:') showLoadError();
+  </script>
+  <script type="module" src="js/app.js" onerror="showLoadError()"></script>
+</body>
+</html>
