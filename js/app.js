@@ -1,6 +1,6 @@
 // Renders the screens and wires up clicks. Decisions live in the other modules.
 import { recommend } from './scoring.js';
-import { initialState, selectOption, goBack, isComplete } from './quizState.js';
+import { initialState, selectOption, isComplete } from './quizState.js';
 import { validateData } from './validate.js';
 import { track } from './track.js';
 
@@ -40,6 +40,8 @@ function showLanding({ focusHeading = true } = {}) {
   const heading = el('h1', { tabindex: '-1' }, 'TechPath Finder');
   const start = () => {
     track('quiz_start');
+    state = { ...state, current: 0 };
+    history.pushState({ step: 1 }, '');
     showQuestion();
   };
   show(
@@ -84,28 +86,40 @@ function answer(questionId, optionId) {
   const next = selectOption(state, data.questions, questionId, optionId);
   if (next === state) return;
   state = next;
-  if (isComplete(state, data.questions)) {
-    track('quiz_complete');
-    showResults();
-  } else {
-    showQuestion();
-  }
+  history.pushState({ step: state.current + 1 }, '');
+  if (isComplete(state, data.questions)) track('quiz_complete');
+  showCurrent();
 }
 
+function showCurrent() {
+  if (isComplete(state, data.questions)) showResults();
+  else showQuestion();
+}
+
+// The Back button on screen does exactly what the phone or browser Back does.
 function back() {
   if (tappedTooSoon()) return;
-  if (state.current === 0) {
+  history.back();
+}
+
+// Each screen has a history entry. Step 0 is the landing page, steps 1 to N are
+// the questions and step N+1 is the results. Runs on Back and Forward.
+function showStep(event) {
+  const step = event.state?.step ?? 0;
+  if (step === 0) {
     showLanding();
     return;
   }
-  state = goBack(state);
-  showQuestion();
+  // Never go past the first unanswered question (Forward after Start again).
+  state = { ...state, current: Math.min(step - 1, Object.keys(state.answers).length) };
+  showCurrent();
 }
 
 function restart() {
   track('restart');
   state = initialState();
-  showLanding();
+  // Rewind to the landing page's history entry; showStep then draws it.
+  history.go(-history.state.step);
 }
 
 const badge = (text) => el('span', { class: 'badge' }, text);
@@ -173,6 +187,10 @@ async function start() {
     const errors = validateData({ questions, paths, clubs });
     if (errors.length) throw new Error(errors.join('\n'));
     data = { questions, paths, clubs };
+    history.scrollRestoration = 'manual';
+    window.addEventListener('popstate', showStep);
+    // After a page refresh the answers are gone, so rewind to the landing entry.
+    if (history.state?.step) history.go(-history.state.step);
     showLanding({ focusHeading: false });
   } catch (error) {
     console.error(error);
