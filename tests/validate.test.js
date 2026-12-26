@@ -118,3 +118,20 @@ test('unapproved resources fail only the launch check', () => {
 });
 test('approved data passes the launch check', () =>
   assert.deepEqual(validateData(validData(), { forLaunch: true }), []));
+
+test('at least 2 careers are required', () =>
+  assertError((d) => {
+    d.paths = [d.paths[0]];
+    d.questions.forEach((q) => { q.options[1].points = { 'game-dev': 1 }; });
+  }, '2 careers'));
+test('duplicate career id', () =>
+  assertError((d) => { d.paths.push(makePath('game-dev')); }, '"game-dev"', 'more than once'));
+test('question needs text', () => {
+  for (const text of [undefined, '  ']) {
+    assertError((d) => { d.questions[0].text = text; }, '"q1"', 'text');
+  }
+});
+test('option needs a label', () => {
+  assertError((d) => { delete d.questions[0].options[0].label; }, '"q1"', '"q1a"', 'label');
+  assertError((d) => { d.questions[0].options[0].label = ''; }, '"q1a"', 'label');
+});

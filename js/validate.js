@@ -33,6 +33,7 @@ function checkQuestions(questions, pathIds, errors) {
     if (!isText(question?.id)) errors.push(`${where}: missing id`);
     else if (questionIds.has(question.id)) errors.push(`${where}: this id is used more than once`);
     questionIds.add(question?.id);
+    if (!isText(question?.text)) errors.push(`${where}: missing text`);
 
     const options = asList(question?.options);
     if (options.length < 2) errors.push(`${where}: needs at least 2 options`);
@@ -43,6 +44,7 @@ function checkQuestions(questions, pathIds, errors) {
       if (!isText(option?.id)) errors.push(`${what} is missing an id`);
       else if (optionIds.has(option.id)) errors.push(`${what} uses an id that is already taken`);
       optionIds.add(option?.id);
+      if (!isText(option?.label)) errors.push(`${what} is missing a label`);
 
       const points = Object.entries(option?.points ?? {});
       if (points.length === 0) errors.push(`${what} gives no points to any career`);
@@ -57,8 +59,13 @@ function checkQuestions(questions, pathIds, errors) {
 }
 
 function checkPaths(paths, forLaunch, errors) {
+  // Results always show at least 2 careers.
+  if (paths.length < 2) errors.push(`There must be at least 2 careers, but there are ${paths.length}`);
+  const ids = new Set();
   paths.forEach((path, index) => {
     const where = isText(path?.id) ? `Career "${path.id}"` : `Path ${index + 1}`;
+    if (ids.has(path?.id)) errors.push(`${where}: this id is used more than once`);
+    if (isText(path?.id)) ids.add(path.id);
     for (const field of ['id', 'name', 'dayToDay', 'firstStep']) {
       if (!isText(path?.[field])) errors.push(`${where}: missing ${field}`);
     }
