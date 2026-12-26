@@ -78,7 +78,7 @@ test('path text fields must be non-empty', () => {
   for (const field of ['name', 'dayToDay', 'firstStep']) {
     assertError((d) => { d.paths[0][field] = '  '; }, '"game-dev"', field);
   }
-  assertError((d) => { delete d.paths[1].id; }, 'Path 2', 'id');
+  assertError((d) => { delete d.paths[1].id; }, 'Career 2', 'id');
 });
 test('a path needs 2 or 3 resources', () => {
   assertError((d) => d.paths[0].resources.pop(), '"game-dev"', 'resources');
@@ -106,6 +106,21 @@ test('placeholders allowed normally but fail the launch check', () => {
   d.clubs = [{ name: 'X', paths: [d.paths[0].id], placeholder: true }];
   assert.deepEqual(validateData(d), []);
   assert.ok(validateData(d, { forLaunch: true }).some((e) => e.includes('"X"')));
+});
+test('any truthy placeholder value fails the launch check', () => {
+  const d = validData();
+  d.clubs = [{ name: 'X', paths: ['game-dev'], placeholder: 'true' }];
+  assert.ok(validateData(d, { forLaunch: true }).some((e) => e.includes('"X"')));
+});
+test('club url must be empty or https', () => {
+  for (const url of ['http://example.com', 'javascript:alert(1)', 'example.com', 5]) {
+    assertError((d) => { d.clubs = [{ name: 'Chess', paths: ['game-dev'], url }]; }, '"Chess"', 'https://');
+  }
+  for (const url of [undefined, '', 'https://example.com']) {
+    const d = validData();
+    d.clubs = [{ name: 'Chess', paths: ['game-dev'], url }];
+    assert.deepEqual(validateData(d), []);
+  }
 });
 test('unapproved resources fail only the launch check', () => {
   const d = validData();

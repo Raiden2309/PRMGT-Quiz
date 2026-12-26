@@ -26,6 +26,17 @@ const answersFrom = pick =>
 
 test('data files are valid', () => assert.deepEqual(validateData(data), []));
 
+// This order is also the tie-break order when two careers score the same.
+test('careers are in the agreed order', () => {
+  assert.deepEqual(paths.map((p) => p.id), [
+    'game-dev', 'web-app', 'ui-ux', 'data-ai', 'cybersecurity', 'electronics-iot', 'robotics',
+  ]);
+});
+
+test('clubs cover every career', () => {
+  for (const p of paths) assert.ok(clubs.some((c) => c.paths.includes(p.id)), p.id);
+});
+
 test('every career can be recommended', () => {
   for (const p of paths) {
     const answers = Object.fromEntries(questions.map(q =>
@@ -46,7 +57,10 @@ test('every answer set gives 2-3 careers (extremes + 20,000 random)', () => {
   for (let k = 0; k < 20000; k++) answerSets.push(answersFrom(n => Math.floor(random() * n)));
   assert.equal(answerSets.length, 20004);
   for (const answers of answerSets) {
-    const n = recommend(questions, paths, answers).length;
+    const results = recommend(questions, paths, answers);
+    const n = results.length;
     assert.ok(n >= 2 && n <= 3, `${n} results for ${JSON.stringify(answers)}`);
+    // Never suggest a career that none of the answers pointed to.
+    assert.ok(results.every((r) => r.score > 0), `0-point career for ${JSON.stringify(answers)}`);
   }
 });

@@ -63,7 +63,7 @@ function checkPaths(paths, forLaunch, errors) {
   if (paths.length < 2) errors.push(`There must be at least 2 careers, but there are ${paths.length}`);
   const ids = new Set();
   paths.forEach((path, index) => {
-    const where = isText(path?.id) ? `Career "${path.id}"` : `Path ${index + 1}`;
+    const where = isText(path?.id) ? `Career "${path.id}"` : `Career ${index + 1}`;
     if (ids.has(path?.id)) errors.push(`${where}: this id is used more than once`);
     if (isText(path?.id)) ids.add(path.id);
     for (const field of ['id', 'name', 'dayToDay', 'firstStep']) {
@@ -94,6 +94,12 @@ function checkClubs(clubs, pathIds, forLaunch, errors) {
     for (const pathId of asList(club?.paths)) {
       if (!pathIds.has(pathId)) errors.push(`${where}: lists unknown career "${pathId}"`);
     }
-    if (forLaunch && club?.placeholder === true) errors.push(`${where}: is still a placeholder`);
+    // The page only links a non-empty url, so anything else there must be https.
+    const url = club?.url ?? '';
+    if (url !== '' && !(isText(url) && url.startsWith('https://'))) {
+      errors.push(`${where}: url must be empty or start with https://`);
+    }
+    // Truthy, so a typo like "true" in quotes still counts as a placeholder.
+    if (forLaunch && club?.placeholder) errors.push(`${where}: is still a placeholder`);
   });
 }
