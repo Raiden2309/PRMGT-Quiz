@@ -3,7 +3,7 @@
     "id": "game-dev",
     "name": "Game developer",
     "dayToDay": "You help build games: making characters move, designing levels and fixing the odd bug. It is usually teamwork with artists, writers and testers.",
-    "firstStep": "Make a tiny game in Scratch where one character collects something. It runs in your browser.",
+    "firstStep": "On a laptop or computer, make a tiny game in Scratch where one character collects something. It runs in your browser.",
     "resources": [
       {
         "name": "Scratch",
@@ -117,8 +117,8 @@
   {
     "id": "electronics-iot",
     "name": "Electronics and IoT engineer",
-    "dayToDay": "You design and test the circuits inside gadgets, including ones that connect to the internet, like smart sensors.",
-    "firstStep": "Make a light blink in the free Wokwi online simulator. You do not need to buy any parts.",
+    "dayToDay": "You design and test the circuits inside gadgets, including ones that connect to the internet (often called the Internet of Things, or IoT), like smart sensors.",
+    "firstStep": "On a laptop or computer, make a light blink in the free Wokwi online simulator. It involves a little code, but you do not need to buy any parts.",
     "resources": [
       {
         "name": "Wokwi online simulator",
@@ -141,7 +141,7 @@
     "id": "robotics",
     "name": "Robotics engineer",
     "dayToDay": "You build and program machines that sense things and move. Expect to test, tweak and try again, often as part of a team.",
-    "firstStep": "Create a free Tinkercad account and try a beginner circuit that makes a small motor spin.",
+    "firstStep": "On a laptop or computer, create a free Tinkercad account and try a beginner circuit that makes a small motor spin.",
     "resources": [
       {
         "name": "Tinkercad",
