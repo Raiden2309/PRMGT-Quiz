@@ -1,0 +1,33 @@
+[
+  {
+    "name": "[PLACEHOLDER] Club to be confirmed by Shelton",
+    "location": "To be confirmed",
+    "url": "",
+    "paths": [
+      "game-dev",
+      "web-app",
+      "ui-ux"
+    ],
+    "placeholder": true
+  },
+  {
+    "name": "[PLACEHOLDER] Club to be confirmed by Shelton",
+    "location": "To be confirmed",
+    "url": "",
+    "paths": [
+      "data-ai",
+      "cybersecurity"
+    ],
+    "placeholder": true
+  },
+  {
+    "name": "[PLACEHOLDER] Club to be confirmed by Shelton",
+    "location": "To be confirmed",
+    "url": "",
+    "paths": [
+      "electronics-iot",
+      "robotics"
+    ],
+    "placeholder": true
+  }
+]

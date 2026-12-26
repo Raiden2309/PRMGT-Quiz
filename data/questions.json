@@ -1,0 +1,423 @@
+[
+  {
+    "id": "q1",
+    "text": "It's Saturday afternoon. What are you most likely doing?",
+    "options": [
+      {
+        "id": "q1a",
+        "label": "Playing a video game, or dreaming up a game of your own",
+        "points": {
+          "game-dev": 2
+        }
+      },
+      {
+        "id": "q1b",
+        "label": "Trying out apps and noticing which ones feel nice to use",
+        "points": {
+          "ui-ux": 2,
+          "web-app": 1
+        }
+      },
+      {
+        "id": "q1c",
+        "label": "Tinkering with something at home to see how it works",
+        "points": {
+          "electronics-iot": 2,
+          "robotics": 1
+        }
+      },
+      {
+        "id": "q1d",
+        "label": "Going down a rabbit hole to find out if something is really true",
+        "points": {
+          "data-ai": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "text": "Your friends are running an event. Which job would you pick?",
+    "options": [
+      {
+        "id": "q2a",
+        "label": "Designing a poster that people understand at a glance",
+        "points": {
+          "ui-ux": 2
+        }
+      },
+      {
+        "id": "q2b",
+        "label": "Setting up an online sign-up page",
+        "points": {
+          "web-app": 2
+        }
+      },
+      {
+        "id": "q2c",
+        "label": "Creating a fun mini-game for the booth",
+        "points": {
+          "game-dev": 2,
+          "web-app": 1
+        }
+      },
+      {
+        "id": "q2d",
+        "label": "Sorting out the lights, speakers and cables",
+        "points": {
+          "electronics-iot": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "text": "Which challenge sounds the most fun?",
+    "options": [
+      {
+        "id": "q3a",
+        "label": "Finding the hidden way out of an escape room",
+        "points": {
+          "cybersecurity": 2
+        }
+      },
+      {
+        "id": "q3b",
+        "label": "Spotting the pattern in a pile of clues",
+        "points": {
+          "data-ai": 2,
+          "cybersecurity": 1
+        }
+      },
+      {
+        "id": "q3c",
+        "label": "Building a chain reaction that works from start to finish",
+        "points": {
+          "robotics": 2,
+          "electronics-iot": 1
+        }
+      },
+      {
+        "id": "q3d",
+        "label": "Beating a tough game level by trying new tactics",
+        "points": {
+          "game-dev": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "text": "Something you use every day is annoying. What's your first thought?",
+    "options": [
+      {
+        "id": "q4a",
+        "label": "\"This screen is confusing. I'd lay it out differently.\"",
+        "points": {
+          "ui-ux": 2
+        }
+      },
+      {
+        "id": "q4b",
+        "label": "\"There should be a simple website or app for this.\"",
+        "points": {
+          "web-app": 2
+        }
+      },
+      {
+        "id": "q4c",
+        "label": "\"Could a gadget do this for me?\"",
+        "points": {
+          "electronics-iot": 2,
+          "robotics": 1
+        }
+      },
+      {
+        "id": "q4d",
+        "label": "\"How often does this really happen? I'd keep track.\"",
+        "points": {
+          "data-ai": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q5",
+    "text": "Which would you most like to show your friends?",
+    "options": [
+      {
+        "id": "q5a",
+        "label": "A game they can play",
+        "points": {
+          "game-dev": 2
+        }
+      },
+      {
+        "id": "q5b",
+        "label": "A website all about something you love",
+        "points": {
+          "web-app": 2,
+          "ui-ux": 1
+        }
+      },
+      {
+        "id": "q5c",
+        "label": "A little machine that moves on its own",
+        "points": {
+          "robotics": 2
+        }
+      },
+      {
+        "id": "q5d",
+        "label": "A chart that settles something you've been arguing about",
+        "points": {
+          "data-ai": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q6",
+    "text": "Someone in your family gets a strange message asking for their password. What do you do?",
+    "options": [
+      {
+        "id": "q6a",
+        "label": "Look closely to work out how the trick works",
+        "points": {
+          "cybersecurity": 2
+        }
+      },
+      {
+        "id": "q6b",
+        "label": "Make a short, clear guide so everyone can spot it next time",
+        "points": {
+          "ui-ux": 2,
+          "web-app": 1
+        }
+      },
+      {
+        "id": "q6c",
+        "label": "Wonder what these messages have in common",
+        "points": {
+          "data-ai": 2,
+          "cybersecurity": 1
+        }
+      },
+      {
+        "id": "q6d",
+        "label": "Check the home Wi-Fi box and the devices connected to it",
+        "points": {
+          "electronics-iot": 2,
+          "cybersecurity": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "q7",
+    "text": "You're watching a film. What catches your attention?",
+    "options": [
+      {
+        "id": "q7a",
+        "label": "The world, the characters and the story",
+        "points": {
+          "game-dev": 2
+        }
+      },
+      {
+        "id": "q7b",
+        "label": "The hacking scene. Would that really work?",
+        "points": {
+          "cybersecurity": 2
+        }
+      },
+      {
+        "id": "q7c",
+        "label": "The robots and the way they move",
+        "points": {
+          "robotics": 2
+        }
+      },
+      {
+        "id": "q7d",
+        "label": "The futuristic screens and menus",
+        "points": {
+          "ui-ux": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q8",
+    "text": "When you get stuck on something, what do you usually do?",
+    "options": [
+      {
+        "id": "q8a",
+        "label": "Sketch it out so you can see it",
+        "points": {
+          "ui-ux": 2
+        }
+      },
+      {
+        "id": "q8b",
+        "label": "Poke at it with your hands, testing one piece at a time",
+        "points": {
+          "robotics": 2,
+          "electronics-iot": 1
+        }
+      },
+      {
+        "id": "q8c",
+        "label": "Look up more information and compare what you find",
+        "points": {
+          "data-ai": 2
+        }
+      },
+      {
+        "id": "q8d",
+        "label": "Think about what could go wrong and check each weak spot",
+        "points": {
+          "cybersecurity": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q9",
+    "text": "You have a free weekend and a surprise box to open. What do you hope is inside?",
+    "options": [
+      {
+        "id": "q9a",
+        "label": "Tiny lights, buttons and sensors",
+        "points": {
+          "electronics-iot": 2
+        }
+      },
+      {
+        "id": "q9b",
+        "label": "Wheels and motors to make something that moves",
+        "points": {
+          "robotics": 2
+        }
+      },
+      {
+        "id": "q9c",
+        "label": "A guide to putting your own website online",
+        "points": {
+          "web-app": 2
+        }
+      },
+      {
+        "id": "q9d",
+        "label": "Secret codes and locked puzzles to crack",
+        "points": {
+          "cybersecurity": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "text": "Which kind of win feels best?",
+    "options": [
+      {
+        "id": "q10a",
+        "label": "Hearing \"That was so fun, can I play again?\"",
+        "points": {
+          "game-dev": 2
+        }
+      },
+      {
+        "id": "q10b",
+        "label": "Hearing \"That was so easy to use!\"",
+        "points": {
+          "ui-ux": 2,
+          "web-app": 1
+        }
+      },
+      {
+        "id": "q10c",
+        "label": "Watching something you built do a real job by itself",
+        "points": {
+          "robotics": 2,
+          "electronics-iot": 1
+        }
+      },
+      {
+        "id": "q10d",
+        "label": "Knowing you helped keep people safe online",
+        "points": {
+          "cybersecurity": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "text": "What are you most curious about on a phone?",
+    "options": [
+      {
+        "id": "q11a",
+        "label": "How your favourite apps are built and updated",
+        "points": {
+          "web-app": 2
+        }
+      },
+      {
+        "id": "q11b",
+        "label": "How it guesses what you want to watch next",
+        "points": {
+          "data-ai": 2
+        }
+      },
+      {
+        "id": "q11c",
+        "label": "What's inside it, like the chips, battery and sensors",
+        "points": {
+          "electronics-iot": 2
+        }
+      },
+      {
+        "id": "q11d",
+        "label": "How it keeps strangers out",
+        "points": {
+          "cybersecurity": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "text": "In a group project, which part sounds most like you?",
+    "options": [
+      {
+        "id": "q12a",
+        "label": "Coming up with ideas that make it fun",
+        "points": {
+          "game-dev": 2
+        }
+      },
+      {
+        "id": "q12b",
+        "label": "Putting it all together so anyone can open and use it",
+        "points": {
+          "web-app": 2
+        }
+      },
+      {
+        "id": "q12c",
+        "label": "Checking the facts and figures",
+        "points": {
+          "data-ai": 2
+        }
+      },
+      {
+        "id": "q12d",
+        "label": "Making a model that people can touch and move",
+        "points": {
+          "robotics": 2
+        }
+      }
+    ]
+  }
+]
